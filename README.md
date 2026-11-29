@@ -1,57 +1,87 @@
 # Word Puzzle Solver
 
-**CS152 — Programming Paradigms | San José State University**
+**CS 152 - Programming Paradigms | San José State University**
 
-A Python-based Wordle-style puzzle game that uses AI search techniques and data structures to help users solve word puzzles through intelligent guess recommendations.
+A Python-based Wordle-style game that combines constraint-based search, candidate elimination, and information theory to help users solve five-letter word puzzles.
 
 ## Project Overview
 
-This project aims to develop an interactive Wordle-style game where users attempt to guess a hidden word. After each guess, the game provides feedback indicating which letters are correct, misplaced, or incorrect. The AI uses this feedback to narrow down possible words and recommend the next guess.
+Word Puzzle Solver is an interactive game in which users have six attempts to guess a randomly selected five-letter word. After each valid guess, the game provides color-coded feedback:
 
-The system explores possible solutions based on previous guesses rather than providing predetermined recommendations. It is designed to handle situations where one, multiple, or no possible words remain.
+- 🟩 Green: Correct letter in the correct position.
+- 🟨 Yellow: Correct letter in the wrong position.
+- ⬜ Gray: Letter does not appear in the answer.
 
-## Project Objectives
+An AI solver uses this feedback to eliminate inconsistent words, maintain a list of possible answers, and recommend informative guesses.
 
-- Represent words, guesses, and feedback using appropriate Python data structures.
-- Allow users to enter guesses and receive feedback.
-- Narrow down possible words based on previous guesses.
-- Recommend the next guess using search-based problem solving.
-- Eliminate invalid candidates to reduce unnecessary exploration.
-- Display possible solutions and AI recommendations clearly.
+## Features
+
+- Interactive Wordle-style gameplay with six attempts.
+- Accurate feedback generation, including repeated-letter handling.
+- Constraint-based candidate filtering after each guess.
+- AI-powered guess recommendations using entropy ranking.
+- Letter-frequency-based shortlisting to improve recommendation performance.
+- Smart hints, easy hints, and remaining candidate display.
+- Handling of zero, one, or multiple remaining candidates.
 
 ## AI Approach
 
-The proposed system uses constraint-based search to explore possible words and eliminate candidates that do not match previous feedback. The AI will investigate candidate filtering, search strategies, and guess ranking to recommend useful guesses.
+The solver models the puzzle as a constraint-based search problem.
 
-- **State:** The remaining possible words and previous guess feedback.
-- **Actions:** Select a possible word as the next guess.
-- **Goal test:** Determine whether the guessed word matches the hidden word.
-- **Pruning:** Eliminate words that are inconsistent with previous feedback.
+- **State:** Remaining candidate words and previous guess feedback.
+- **Actions:** Select a word as the next guess.
+- **Goal test:** Determine whether the guess matches the hidden answer.
+- **Pruning:** Eliminate candidates that produce feedback inconsistent with previous guesses.
 
-The exact search and recommendation strategies will be finalized during implementation.
+### Guess Recommendation
 
-## Expected Outcomes
+The AI uses Shannon entropy to estimate how much information a guess is expected to provide.
 
-| Outcome | Expected Behavior |
-| --- | --- |
-| One solution | Identify the remaining possible word and recommend it. |
-| Multiple solutions | Display possible words and recommend a useful next guess. |
-| No solution | Report that no possible words match the current constraints. |
+A guess is evaluated by grouping possible answers according to their feedback patterns. Guesses that divide the remaining candidates into more informative groups receive higher rankings.
+
+To improve performance with large guess dictionaries, the solver first uses letter-frequency scoring to shortlist up to 100 promising guesses before applying entropy ranking. This is a heuristic optimization and does not guarantee the globally highest-entropy guess.
 
 ## Technologies
 
 - Python 3
 - Git and GitHub
-- Search algorithms and Python data structures
-- Graphical user interface (optional)
+- pytest
+- Python data structures, including lists, sets, dictionaries, and counters
+- Search strategies and information theory
+
+## Installation and Setup
+
+Clone the repository:
+
+git clone https://github.com/Yadanar-Lin/Word-Puzzle-Solver.git
+cd Word-Puzzle-Solver
+
+### Install dependencies:
+
+pip install -r requirements.txt
+
+## Running the Game
+
+### Start the application:
+
+python3 main.py
+
+### Available Commands
+
+- hint : Get an AI-recommended guess.
+- easy : Get one remaining possible answer.
+- options : Display remaining possible answers.
+- quit : Exit the game.
+
+Hints and options do not consume a game attempt.
 
 ## Team
 
-- Yamini Karthik
-- Yadanar Lin
+Yamini Karthik
+Yadanar Lin
 
 ## References
 
-- Russell, S., & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson.
-- [Python Documentation](https://docs.python.org/3/)
-- dwyl/english-words — Open-source English word list used for dictionary validation and AI word recommendations.
+- Russell, S., & Norvig, P. (2020). Artificial Intelligence: A Modern Approach (4th ed.). Pearson.
+- Python Documentation
+- dwyl/english-words — English word list used in the project.
