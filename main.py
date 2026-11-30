@@ -1,6 +1,3 @@
-
-"""Main application for the Word Puzzle Solver."""
-
 import random
 
 from src.dictionary import load_words
@@ -10,7 +7,6 @@ from src.hints import smart_hint, easy_hint, show_candidates
 
 
 def display_feedback(guess, feedback):
-    """Display the guess and its feedback."""
 
     colors = {
         "G": "🟩",
